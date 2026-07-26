@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purvie OS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Background Music (Forced Preload) -->
+  <audio id="bg-music" src="lofi.mp3" loop preload="auto"></audio>
+
+  <!-- Notifications Popup Container -->
+  <div id="notification-container"></div>
+
+  <!-- Boot Screen -->
+  <div id="boot-screen" class="screen">
+    <div class="boot-logo">🌸</div>
+    <div id="boot-status" class="boot-text">powering on...</div>
+    <div class="loading-bar-container"><div class="loading-bar"></div></div>
+  </div>
+
+  <!-- Lock Screen -->
+  <div id="lock-screen" class="screen">
+    <div class="lock-header">
+      <div id="clock">12:00</div>
+      <div id="date">January 1, 2026</div>
+    </div>
+    <div class="quote-container">
+      <p id="lock-quote">Good morning, beautiful.</p>
+    </div>
+    <div class="unlock-area" id="unlock-btn">
+      <div style="font-size: 24px;">🔓</div>
+      <div style="font-size: 12px; margin-top: 5px;">tap to unlock</div>
+    </div>
+  </div>
+
+  <!-- Home Screen -->
+  <div id="home-screen" class="screen">
+    <div class="app-grid">
+      <div class="app-icon" data-app="mail" data-title="Inbox"><div class="icon-graphic">📧</div><span>Mail</span></div>
+      <div class="app-icon" data-app="music" data-title="Spotify"><div class="icon-graphic">🎵</div><span>Music</span></div>
+      <div class="app-icon" data-app="letters" data-title="Love Letters"><div class="icon-graphic">💌</div><span>Letters</span></div>
+      <div class="app-icon" data-app="gallery" data-title="Gallery"><div class="icon-graphic">🖼️</div><span>Gallery</span></div>
+      <div class="app-icon" data-app="garden" data-title="Tulip Garden"><div class="icon-graphic">🌷</div><span>Garden</span></div>
+      <div class="app-icon" data-app="birthday" data-title="Happy Birthday!"><div class="icon-graphic">🎂</div><span>Birthday</span></div>
+      <div class="app-icon" data-app="dino" data-title="Dino Run"><div class="icon-graphic">🦖</div><span>Game</span></div>
+      <div class="app-icon" data-app="calendar" data-title="Calendar"><div class="icon-graphic">📅</div><span>Calendar</span></div>
+      <div class="app-icon" data-app="calculator" data-title="Calculator"><div class="icon-graphic">🔢</div><span>Calculator</span></div>
+      <div class="app-icon" data-app="settings" data-title="Settings"><div class="icon-graphic">⚙️</div><span>Settings</span></div>
+      <!-- Secret Vault (Starts Locked!) -->
+      <div class="app-icon locked" data-app="secret" data-title="Encrypted Vault"><div class="icon-graphic">🔒</div><span>Vault</span></div>
+    </div>
+
+    <!-- NEW AMBIENT LOFI WIDGET -->
+    <div id="lofi-widget" class="lofi-widget">
+      <span>🎧</span> <span id="lofi-text">Lofi: Loading...</span>
+    </div>
+  </div>
+
+  <!-- App Layer (Forces apps to open full screen) -->
+  <div id="app-layer">
+    <div class="app-header">
+      <button id="back-btn">❮ Back</button>
+      <div id="app-title" style="font-weight: 600; font-size: 16px; color: #000; transition: color 0.3s ease;">App</div>
+      <div style="width: 50px;"></div> <!-- spacer -->
+    </div>
+    <div id="app-content" class="app-content"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
